@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1E1E1E"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <!-- ZONA SUPERIOR: CONTROLES COMPACTOS -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="4dp">
+
+        <!-- TÍTULO COMPACTO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ESP32 Matrix 32×8"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"/>
+
+        <!-- CONEXIÓN EN UNA LÍNEA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp"
+            android:background="#2C2C2C">
+
+            <EditText
+                android:id="@+id/etIpAddress"
+                android:layout_width="0dp"
+                android:layout_height="35dp"
+                android:layout_weight="1"
+                android:hint="IP: 192.168.1.100"
+                android:textColorHint="#888888"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:inputType="text"
+                android:background="#3C3C3C"
+                android:padding="6dp"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/btnConnect"
+                android:layout_width="65dp"
+                android:layout_height="35dp"
+                android:text="OK"
+                android:textSize="10sp"
+                android:backgroundTint="#4CAF50"
+                android:padding="0dp"
+                android:layout_marginEnd="2dp"/>
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:text="●"
+                android:textColor="#FF0000"
+                android:textSize="20sp"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- BOTONES DE CONTROL EN UNA FILA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="2dp">
+
+            <Button
+                android:id="@+id/btnClear"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="🗑️"
+                android:textSize="14sp"
+                android:backgroundTint="#F44336"
+                android:padding="0dp"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/btnBlink"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="✨"
+                android:textSize="14sp"
+                android:backgroundTint="#2196F3"
+                android:padding="0dp"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/btnWave"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="🌊"
+                android:textSize="14sp"
+                android:backgroundTint="#2196F3"
+                android:padding="0dp"
+                android:layout_marginEnd="2dp"/>
+
+            <Button
+                android:id="@+id/btnRain"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="☔"
+                android:textSize="14sp"
+                android:backgroundTint="#2196F3"
+                android:padding="0dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mantén presionado y arrastra para dibujar"
+            android:textColor="#888888"
+            android:textSize="9sp"
+            android:gravity="center"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"/>
+    </LinearLayout>
+
+    <!-- ZONA INFERIOR: MATRIZ LED 32x8 (OCUPA TODO EL RESTO) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000"
+        android:padding="2dp">
+
+        <GridLayout
+            android:id="@+id/gridLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:background="#000000"/>
+    </FrameLayout>
+
+</LinearLayout>
